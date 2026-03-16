@@ -1,0 +1,132 @@
+<mvc:View controllerName="com.projectfioriexterno.controller.View1"
+	xmlns:core="sap.ui.core"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:l="sap.ui.layout"
+    xmlns:f="sap.ui.layout.form"    
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+			<ComboBox
+				items="{
+					path: '/Products',
+                    sorter: { path:'Name'}					
+				}"
+                change=".onMostrarProducto"
+			>
+            <core:Item 
+                key="{ID}"
+                text="{Name}"
+            ></core:Item>
+				
+			</ComboBox>
+
+<f:Form
+                id="FormChange354"
+                editable="true"
+            >
+                <f:title>
+                    <core:Title text="CREAR" />
+                </f:title>
+                <f:layout>
+                    <f:ResponsiveGridLayout
+                        labelSpanXL="3"
+                        labelSpanL="3"
+                        labelSpanM="3"
+                        labelSpanS="12"
+                        adjustLabelSpan="false"
+                        emptySpanXL="4"
+                        emptySpanL="4"
+                        emptySpanM="4"
+                        emptySpanS="0"
+                        columnsXL="1"
+                        columnsL="1"
+                        columnsM="1"
+                        singleContainerFullSize="false"
+                    />
+                </f:layout>
+                <f:formContainers>
+                    <f:FormContainer>
+                        <f:formElements>
+                            <f:FormElement label="{i18n>id}">
+                                <f:fields>
+                                    <Input
+                                        value="{categoryModel>/ID}"
+                                        id="name"
+                                    />
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement label="{i18n>name}">
+                                <f:fields>
+                                    <Input value="{categoryModel>/Name}" />
+                                </f:fields>
+                            </f:FormElement>
+                            <f:FormElement>
+                                <f:fields>
+                                    <Button
+                                        text="{i18n>create}"
+                                        press=".onCreateCategory"
+                                    />
+                                    <Button
+                                        text="{i18n>update}"
+                                        press=".onUpdateCategory"
+                                    />
+                                </f:fields>
+                            </f:FormElement>
+                        </f:formElements>
+                    </f:FormContainer>
+                </f:formContainers>
+            </f:Form>
+            <Table
+                id="idProductsTable"
+                inset="false"
+                items="{
+                path: '/Categories',
+                    sorter: {
+                    path: 'ID'
+            }
+        }"
+                mode="Delete"
+                delete=".onDelete"
+            >
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <content>
+                            <Title
+                                text="Categorias"
+                                level="H2"
+                            />
+                            <ToolbarSpacer />
+                        </content>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <infoToolbar>
+                    <OverflowToolbar>
+                        <Label text="Productos disponibles 10-05-25" />
+                    </OverflowToolbar>
+                </infoToolbar>
+                <columns>
+                    <Column width="auto">
+                        <Text text="ID" />
+                    </Column>
+                    <Column hAlign="End">
+                        <Text text="Name" />
+                    </Column>
+                </columns>
+                <items>
+                    <ColumnListItem
+                        vAlign="Middle"
+                        type="Detail"
+                    >
+                        <cells>
+                            <Text text="{ID}" />
+                            <Text text="{Name}" />
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+
+
+
+		</content>
+    </Page>
+</mvc:View>
